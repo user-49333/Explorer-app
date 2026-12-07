@@ -3,6 +3,7 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import StatusMessage from "../components/StatusMessage";
 import { THEME_INIT_SCRIPT } from "../components/ThemeToggle";
+import { CountriesProvider } from "../context/CountriesContext";
 
 import appCss from "../styles.css?url";
 
@@ -50,11 +51,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				>
 					Saltar al contenido
 				</a>
-				<div className="flex min-h-dvh flex-col">
-					<Header />
-					{children}
-					<Footer />
-				</div>
+				<CountriesProvider>
+					<div className="flex min-h-dvh flex-col">
+						<Header />
+						{children}
+						<Footer />
+					</div>
+				</CountriesProvider>
 				<Scripts />
 			</body>
 		</html>

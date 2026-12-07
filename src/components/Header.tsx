@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import MobileMenu from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
@@ -42,30 +43,9 @@ export default function Header() {
 						</ul>
 					</nav>
 
-					{/* Mobile: menu desplegable de daisyUI */}
-					<nav
-						aria-label="Principal"
-						className="dropdown dropdown-end md:hidden"
-					>
-						<button
-							type="button"
-							className="btn h-chip min-h-chip rounded-pill border border-border bg-surface px-md text-button text-text-primary shadow-none"
-						>
-							Menú
-						</button>
-						<ul className="menu dropdown-content z-50 mt-sm w-48 gap-xs rounded-md border border-border bg-surface p-sm shadow-card">
-							{navLinks.map((link) => (
-								<li key={link.to}>
-									<Link
-										to={link.to}
-										activeOptions={{ exact: true, includeSearch: false }}
-										className="rounded-sm py-sm text-button text-text-secondary data-[status=active]:bg-surface-subtle data-[status=active]:text-primary"
-									>
-										{link.label}
-									</Link>
-								</li>
-							))}
-						</ul>
+					{/* Mobile: menu desplegable con aria-expanded */}
+					<nav aria-label="Principal" className="md:hidden">
+						<MobileMenu links={navLinks} />
 					</nav>
 
 					<ThemeToggle />
