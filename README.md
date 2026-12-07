@@ -4,7 +4,7 @@ Proyecto integrador de Diseño Web Adaptable. Implementación del diseño de Fig
 **Explorer App — UX/UI Lab 1** como aplicación web responsiva: permite buscar países por
 nombre o capital, filtrarlos por región y consultar la ficha de cada uno.
 
-**Versión publicada en Vercel:** <!-- TODO: pegar aquí la URL de producción --> https://TU-PROYECTO.vercel.app
+**Versión publicada en Vercel:** https://explorer-app-jet.vercel.app
 
 ![Inicio en desktop](docs/capturas/inicio-desktop.png)
 
@@ -157,18 +157,37 @@ de un país (`/pais/ARG`) funciona aunque se abra o recargue fuera del listado.
 
 ### Auditorías
 
-Capturas en [`docs/auditorias/`](docs/auditorias). <!-- TODO: completar con los resultados reales -->
+Medidas sobre la versión publicada en Vercel el 6 de diciembre de 2026. Capturas y reportes en
+[`docs/auditorias/`](docs/auditorias); reporte completo en [`docs/reporte/`](docs/reporte).
 
-| Herramienta | Vista | Resultado | Corrección aplicada |
+**Lighthouse** (modo móvil):
+
+| Vista | Rendimiento | Accesibilidad | Buenas prácticas | SEO | FCP | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Inicio | 100 | 100 | 96 | 100 | 1.1 s | 1.1 s | 30 ms | 0 |
+| Ficha `/pais/ARG` | 99 | 100 | 96 | 100 | 1.1 s | 1.9 s | 0 ms | 0 |
+
+![Lighthouse inicio](docs/auditorias/lighthouse-inicio.png)
+
+**axe-core 4.14** (motor de axe DevTools, reglas WCAG 2.0 / 2.1 / 2.2 A y AA):
+
+| Vista | Violaciones | Reglas que pasan | Revisión manual |
 | --- | --- | --- | --- |
-| Lighthouse (rendimiento) | Inicio | _pendiente_ | |
-| Lighthouse (accesibilidad) | Inicio | _pendiente_ | |
-| Lighthouse (accesibilidad) | Ficha | _pendiente_ | |
-| WAVE | Inicio | _pendiente_ | |
-| WAVE | Ficha | _pendiente_ | |
-| axe DevTools | Inicio | _pendiente_ | |
-| axe DevTools | Ficha | _pendiente_ | |
-| Prueba con teclado | Buscar → filtrar → abrir país → volver | _pendiente_ | Menú mobile: se agregó `aria-expanded` y cierre con Escape |
+| Inicio | 0 | 46 | `color-contrast` en el botón «Siguiente»: 8.54:1 calculado a mano |
+| Ficha | 0 | 39 | `color-contrast` en «Ver en el mapa» (8.54:1) y «Leer en Wikipedia» (16.56:1) |
+
+**Prueba con teclado** (Tab, Shift+Tab, Enter, Escape):
+
+| Paso | Resultado |
+| --- | --- |
+| Escribir «arg» en la búsqueda | `?q=arg`, 56 resultados |
+| Tab hasta el chip «América» y Enter | `?q=arg&region=Americas`, 15 resultados |
+| Tab hasta la primera card y Enter | Abre `/pais/ARG` |
+| Tab hasta «Volver» y Enter | Regresa a `/?q=arg&region=Americas` |
+| Menú mobile: Enter / Escape | `aria-expanded` false → true → false; el foco vuelve al botón |
+
+**Antes / después:** el menú mobile era un dropdown solo con CSS que no anunciaba su estado. Se reemplazó por
+`MobileMenu.tsx` con `aria-expanded`, `aria-controls` y cierre con Escape (WCAG 4.1.2).
 
 ## Design Tokens
 
