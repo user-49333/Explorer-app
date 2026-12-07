@@ -1,15 +1,18 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { useEffect } from "react";
 import BackButton from "#/components/BackButton";
 import { buttonClasses } from "#/components/Button";
 import Chip from "#/components/Chip";
 import Flag from "#/components/Flag";
 import StatusMessage from "#/components/StatusMessage";
+import { useCountries } from "#/context/CountriesContext";
 import {
 	countryName,
 	formatNumber,
 	getCountry,
 	getCountryNames,
 	regionLabel,
+	toSummary,
 } from "#/lib/countries";
 
 export const Route = createFileRoute("/pais/$code")({
@@ -39,8 +42,64 @@ export const Route = createFileRoute("/pais/$code")({
 			/>
 		</main>
 	),
+	// Mientras llega la ficha se muestra lo que el listado ya guardó en el Context
+	pendingComponent: CountryPending,
+	pendingMs: 150,
+	pendingMinMs: 200,
 	component: CountryPage,
 });
+
+function CountryPending() {
+	const { code } = Route.useParams();
+	const { getCachedCountry } = useCountries();
+	const cached = getCachedCountry(code);
+
+	return (
+		<main
+			id="contenido"
+			aria-busy="true"
+			className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-lg px-lg py-lg md:py-xl"
+		>
+			<nav aria-label="Navegación secundaria">
+				<BackButton />
+			</nav>
+			<div className="grid grid-cols-1 gap-lg md:grid-cols-[280px_minmax(0,1fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-2xl">
+				<div className="rounded-md border border-border bg-surface p-md shadow-card">
+					{cached ? (
+						<Flag
+							src={cached.flag?.url_svg}
+							emoji={cached.flag?.emoji}
+							name={countryName(cached)}
+							fit="contain"
+							className="aspect-[3/2] w-full"
+						/>
+					) : (
+						<div className="skeleton aspect-[3/2] w-full rounded-sm" />
+					)}
+				</div>
+				<div className="flex min-w-0 flex-col gap-lg">
+					{cached ? (
+						<header className="flex flex-col gap-xs">
+							<p className="text-label text-secondary">
+								{regionLabel(cached.region)}
+								{cached.subregion ? ` · ${cached.subregion}` : ""}
+							</p>
+							<h1 className="text-title text-text-primary lg:text-display">
+								{countryName(cached)}
+							</h1>
+						</header>
+					) : (
+						<div className="skeleton h-12 w-2/3 rounded-sm" />
+					)}
+					<div className="flex items-center gap-sm text-label text-text-secondary">
+						<span className="loading loading-spinner loading-sm text-primary" />
+						Cargando datos del país…
+					</div>
+				</div>
+			</div>
+		</main>
+	);
+}
 
 const drivingSide: Record<string, string> = {
 	left: "Izquierda",
@@ -49,7 +108,13 @@ const drivingSide: Record<string, string> = {
 
 function CountryPage() {
 	const { country, borders } = Route.useLoaderData();
+	const { addRecentCountry } = useCountries();
 	const name = countryName(country);
+
+	// Registra la visita en el Context para la sección "Vistos recientemente"
+	useEffect(() => {
+		addRecentCountry(toSummary(country));
+	}, [country, addRecentCountry]);
 	const officialName =
 		country.names.translations?.spa?.official ?? country.names.official;
 

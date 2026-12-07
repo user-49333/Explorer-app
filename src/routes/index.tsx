@@ -5,8 +5,11 @@ import Chip from "#/components/Chip";
 import CountryCard from "#/components/CountryCard";
 import SearchBar from "#/components/SearchBar";
 import StatusMessage from "#/components/StatusMessage";
+import { useCountries } from "#/context/CountriesContext";
 import {
 	type CountriesQuery,
+	countryId,
+	countryName,
 	getCountries,
 	isRegion,
 	REGIONS,
@@ -52,9 +55,15 @@ function Home() {
 	const navigate = Route.useNavigate();
 	const isLoading = useRouterState({ select: (state) => state.isLoading });
 	const page = search.page ?? 1;
+	const { rememberCountries, recentCountries } = useCountries();
 
 	const [term, setTerm] = useState(search.q ?? "");
 	const chipsRef = useRef<HTMLUListElement>(null);
+
+	// Comparte los países del listado con el resto de vistas (Context API)
+	useEffect(() => {
+		rememberCountries(countries);
+	}, [countries, rememberCountries]);
 
 	// En mobile los chips hacen scroll horizontal: se mantiene visible el seleccionado
 	useEffect(() => {
@@ -177,6 +186,31 @@ function Home() {
 							))}
 						</ul>
 					</nav>
+
+					{/* Recientes: datos guardados en CountriesContext por la ficha */}
+					{recentCountries.length > 0 && (
+						<section
+							aria-labelledby="recientes-title"
+							className="mt-lg flex flex-col gap-sm"
+						>
+							<h2 id="recientes-title" className="text-card text-text-primary">
+								Vistos recientemente
+							</h2>
+							<ul className="-mx-lg flex gap-sm overflow-x-auto px-lg pb-xs [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 lg:flex-col lg:items-start">
+								{recentCountries.map((country) => (
+									<li key={country.uuid}>
+										<Chip
+											to="/pais/$code"
+											params={{ code: countryId(country) }}
+										>
+											<span aria-hidden="true">{country.flag?.emoji}</span>
+											{countryName(country)}
+										</Chip>
+									</li>
+								))}
+							</ul>
+						</section>
+					)}
 				</aside>
 
 				{/* Resultados */}

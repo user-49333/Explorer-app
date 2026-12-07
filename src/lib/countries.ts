@@ -215,6 +215,23 @@ export function countryId(country: CountrySummary) {
 	return country.codes.alpha_3 || country.uuid;
 }
 
+/** Reduce una ficha completa a los campos de la card (para guardarla en el Context) */
+export function toSummary(country: CountrySummary): CountrySummary {
+	return {
+		uuid: country.uuid,
+		names: {
+			common: country.names.common,
+			translations: country.names.translations,
+		},
+		codes: { alpha_3: country.codes.alpha_3 },
+		capitals: country.capitals,
+		flag: { emoji: country.flag?.emoji, url_svg: country.flag?.url_svg },
+		region: country.region,
+		subregion: country.subregion,
+		population: country.population,
+	};
+}
+
 const compact = new Intl.NumberFormat("es", {
 	maximumFractionDigits: 1,
 });

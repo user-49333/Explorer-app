@@ -1,8 +1,10 @@
 # Explorer — Descubre países del mundo
 
-Primer Examen Parcial de Diseño Web. Implementación del diseño de Figma
+Proyecto integrador de Diseño Web Adaptable. Implementación del diseño de Figma
 **Explorer App — UX/UI Lab 1** como aplicación web responsiva: permite buscar países por
 nombre o capital, filtrarlos por región y consultar la ficha de cada uno.
+
+**Versión publicada en Vercel:** <!-- TODO: pegar aquí la URL de producción --> https://TU-PROYECTO.vercel.app
 
 ![Inicio en desktop](docs/capturas/inicio-desktop.png)
 
@@ -89,6 +91,8 @@ Todas usan `response_fields` para pedir solo los campos que muestra la interfaz.
 │   └── figma/             # Imágenes de referencia exportadas de Figma
 ├── src/
 │   ├── assets/icons/      # Íconos exportados de Figma (search, chevron, indicador, bandera)
+│   ├── context/
+│   │   └── CountriesContext.tsx  # Context API: cache de países y "Vistos recientemente"
 │   ├── components/        # Componentes del sistema de diseño
 │   │   ├── BackButton.tsx     # Botón volver
 │   │   ├── Button.tsx         # Button (Default / Hover / Active / Disabled)
@@ -98,6 +102,7 @@ Todas usan `response_fields` para pedir solo los campos que muestra la interfaz.
 │   │   ├── Footer.tsx
 │   │   ├── Header.tsx
 │   │   ├── Icon.tsx           # Pinta los íconos de Figma con el color del tema
+│   │   ├── MobileMenu.tsx     # Menú mobile con aria-expanded y cierre con Escape
 │   │   ├── SearchBar.tsx      # Barra de búsqueda
 │   │   ├── StatusMessage.tsx  # Estados vacío / error / 404
 │   │   └── ThemeToggle.tsx    # Botón modo claro / oscuro
@@ -112,6 +117,58 @@ Todas usan `response_fields` para pedir solo los campos que muestra la interfaz.
 ├── .env.example
 └── vite.config.ts
 ```
+
+## Enrutamiento
+
+Las rutas usan **TanStack Router** (equivalente a React Router, autorizado por la docente) con rutas por archivos:
+
+| Ruta | Archivo | Qué hace |
+| --- | --- | --- |
+| `/` | `src/routes/index.tsx` | Listado. `?q=`, `?region=` y `?page=` son search params tipados con `validateSearch` |
+| `/pais/:code` | `src/routes/pais.$code.tsx` | Ficha. El `loader` lee `params.code` y pide el país antes de renderizar |
+| `/about` | `src/routes/about.tsx` | Tecnologías y paleta |
+
+Las cards usan `<Link to="/pais/$code" params={{ code }}>`, así que el detalle se abre con un enlace real
+(teclado, clic medio, abrir en otra pestaña). Como la app se renderiza en el servidor, la URL directa
+de un país (`/pais/ARG`) funciona aunque se abra o recargue fuera del listado.
+
+## Context API
+
+`src/context/CountriesContext.tsx` define `CountriesProvider` (envuelve la app en `__root.tsx`) y el hook `useCountries()`.
+
+1. **El listado guarda los países** que recibe: `rememberCountries(countries)` los guarda en una cache por código.
+2. **La ficha los reutiliza**: mientras carga el detalle, su `pendingComponent` lee `getCachedCountry(code)` y muestra
+   la bandera, el nombre y la región al instante, sin pedirlos de nuevo a la API.
+3. **La ficha registra la visita** con `addRecentCountry(country)` y el inicio muestra la sección
+   **Vistos recientemente** con esos mismos datos (se conservan durante la sesión con `sessionStorage`).
+
+## Accesibilidad (WCAG 2.2)
+
+| Criterio | Dónde | Cómo se cumple |
+| --- | --- | --- |
+| 2.1.1 Teclado | Búsqueda, chips, cards, menú, volver | Todo son `input`, `a` (`Link`) o `button` nativos; el menú mobile se cierra con Escape y devuelve el foco al botón |
+| 2.4.1 Evitar bloques | Todas las páginas | Enlace "Saltar al contenido" al inicio |
+| 2.4.3 Orden del foco | Inicio y ficha | El orden del DOM sigue el orden visual (header → buscador → filtros → resultados → paginación) |
+| 2.4.7 Foco visible | Todos los controles | `focus-visible:outline-2 outline-focus` con el token `focus` (contraste ≥ 3:1 en claro y oscuro) |
+| 1.4.1 Uso del color | Chip de región | El seleccionado suma borde más grueso, punto indicador y `aria-current` |
+| 1.4.3 Contraste | Textos | Tokens con contraste AA (texto principal 14.6:1, secundario 7.4:1 en oscuro) |
+| 4.1.2 Nombre, función y valor | Buscador, botón de tema, menú | Etiqueta asociada al `input`, `aria-label` en el botón de solo ícono, `aria-expanded` + `aria-controls` en el menú |
+| 4.1.3 Mensajes de estado | Contador de resultados | `aria-live="polite"` anuncia el número de resultados |
+
+### Auditorías
+
+Capturas en [`docs/auditorias/`](docs/auditorias). <!-- TODO: completar con los resultados reales -->
+
+| Herramienta | Vista | Resultado | Corrección aplicada |
+| --- | --- | --- | --- |
+| Lighthouse (rendimiento) | Inicio | _pendiente_ | |
+| Lighthouse (accesibilidad) | Inicio | _pendiente_ | |
+| Lighthouse (accesibilidad) | Ficha | _pendiente_ | |
+| WAVE | Inicio | _pendiente_ | |
+| WAVE | Ficha | _pendiente_ | |
+| axe DevTools | Inicio | _pendiente_ | |
+| axe DevTools | Ficha | _pendiente_ | |
+| Prueba con teclado | Buscar → filtrar → abrir país → volver | _pendiente_ | Menú mobile: se agregó `aria-expanded` y cierre con Escape |
 
 ## Design Tokens
 
