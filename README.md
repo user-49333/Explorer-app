@@ -176,6 +176,17 @@ Medidas sobre la versión publicada en Vercel el 6 de diciembre de 2026. Captura
 | Inicio | 0 | 46 | `color-contrast` en el botón «Siguiente»: 8.54:1 calculado a mano |
 | Ficha | 0 | 39 | `color-contrast` en «Ver en el mapa» (8.54:1) y «Leer en Wikipedia» (16.56:1) |
 
+**WAVE** (WebAIM):
+
+| Vista | Errores | Errores de contraste | Alertas | AIM Score |
+| --- | --- | --- | --- | --- |
+| Inicio | 0 | 0 | 1 | 10 / 10 |
+| Ficha | 0 | 0 | 1 | 10 / 10 |
+
+La alerta es «Redundant link»: el logo y el enlace «Países» llevan al inicio. Es un patrón habitual y no incumple WCAG.
+
+![WAVE inicio](docs/auditorias/wave-inicio.png)
+
 **Prueba con teclado** (Tab, Shift+Tab, Enter, Escape):
 
 | Paso | Resultado |
