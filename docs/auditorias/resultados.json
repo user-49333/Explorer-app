@@ -1,0 +1,208 @@
+{
+  "base": "https://explorer-app-jet.vercel.app",
+  "date": "2026-12-07T01:25:05.483Z",
+  "lighthouse": {
+    "inicio": {
+      "url": "https://explorer-app-jet.vercel.app/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "metrics": {
+        "FCP": "1.1 s",
+        "LCP": "1.1 s",
+        "TBT": "30 ms",
+        "CLS": "0",
+        "SI": "2.0 s"
+      },
+      "a11yFailed": []
+    },
+    "detalle": {
+      "url": "https://explorer-app-jet.vercel.app/pais/ARG",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "metrics": {
+        "FCP": "1.1 s",
+        "LCP": "1.9 s",
+        "TBT": "0 ms",
+        "CLS": "0",
+        "SI": "2.4 s"
+      },
+      "a11yFailed": []
+    }
+  },
+  "axe": {
+    "inicio": {
+      "violations": [],
+      "passes": 46,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1
+        }
+      ],
+      "version": "4.14.1"
+    },
+    "detalle": {
+      "violations": [],
+      "passes": 39,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2
+        }
+      ],
+      "version": "4.14.1"
+    }
+  },
+  "keyboard": {
+    "steps": [
+      {
+        "paso": "Escribir 'arg' en la búsqueda",
+        "url": "?q=arg",
+        "resultado": "56 resultados para “arg”"
+      },
+      {
+        "paso": "Tab hasta el chip 'América' y Enter",
+        "url": "?q=arg&region=Americas",
+        "resultado": "15 resultados para “arg”"
+      },
+      {
+        "paso": "Tab hasta la primera card y Enter",
+        "url": "/pais/ARG",
+        "resultado": "Abre /pais/ARG; h1: Argentina"
+      },
+      {
+        "paso": "Tab hasta 'Volver' y Enter",
+        "url": "/?q=arg&region=Americas",
+        "resultado": "Países de América"
+      }
+    ],
+    "tabOrder": [
+      {
+        "el": "a",
+        "name": "Saltar al contenido",
+        "href": "#contenido",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "Explorer Descubre países del mundo",
+        "href": "/",
+        "outline": "solid 2px rgb(11, 87, 208)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "Países",
+        "href": "/",
+        "outline": "solid 2px rgb(18, 80, 123)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "Acerca de",
+        "href": "/about",
+        "outline": "solid 2px rgb(79, 96, 112)",
+        "focusVisible": true
+      },
+      {
+        "el": "button",
+        "name": "Activar modo oscuro",
+        "href": null,
+        "outline": "solid 2px rgb(11, 87, 208)",
+        "focusVisible": true
+      },
+      {
+        "el": "input",
+        "name": "Buscar país o capital",
+        "href": null,
+        "outline": "none 1px rgb(16, 16, 16)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "Todas",
+        "href": "/",
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "África",
+        "href": "/?region=Africa",
+        "outline": "solid 2px rgb(79, 96, 112)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "América",
+        "href": "/?region=Americas",
+        "outline": "solid 2px rgb(79, 96, 112)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "Asia",
+        "href": "/?region=Asia",
+        "outline": "solid 2px rgb(79, 96, 112)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "Europa",
+        "href": "/?region=Europe",
+        "outline": "solid 2px rgb(79, 96, 112)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "Oceanía",
+        "href": "/?region=Oceania",
+        "outline": "solid 2px rgb(79, 96, 112)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "Antártida",
+        "href": "/?region=Antarctic",
+        "outline": "solid 2px rgb(79, 96, 112)",
+        "focusVisible": true
+      },
+      {
+        "el": "a",
+        "name": "AB Abjasia Capital: Sukhumi Asia · 244,2",
+        "href": "/pais/0e1bae13-c4c6-40d7-955f-f2c6062381cc",
+        "outline": "solid 2px rgb(16, 32, 46)",
+        "focusVisible": true
+      }
+    ],
+    "menu": {
+      "found": true,
+      "before": {
+        "expanded": "false",
+        "visible": false,
+        "focusEnBoton": true
+      },
+      "open": {
+        "expanded": "true",
+        "visible": true,
+        "focusEnBoton": true
+      },
+      "closed": {
+        "expanded": "false",
+        "visible": false,
+        "focusEnBoton": true
+      }
+    }
+  }
+}
